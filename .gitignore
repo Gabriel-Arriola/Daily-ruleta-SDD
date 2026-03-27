@@ -2,4 +2,4 @@
 tablero.csv
 
 # Sample data (descomentar si no se quiere versionar)
-# *.csv
+*.csv
