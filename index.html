@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruleta Daily - Daily Standup</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Header Section -->
+    <header class="app-header" role="banner">
+      <h1>Ruleta Daily</h1>
+      <p class="subtitle">Gestión de Daily Standup</p>
+      <button class="btn btn-small btn-config" onclick="app.toggleConfigModal()" aria-label="Abrir configuración">⚙️ Configuración</button>
+      <div id="app-message" class="app-message" role="status" aria-live="polite"></div>
+    </header>
+
+    <!-- Participantes Section -->
+    <section id="participantes-section" class="section section-participantes" aria-labelledby="participantes-title">
+      <h2 id="participantes-title" class="section-title">
+        <span class="icon">👥</span> Participantes
+      </h2>
+      
+      <div class="participantes-actions">
+        <label class="csv-import-label">
+          <input type="file" id="csv-input" accept=".csv" aria-label="Importar archivo CSV" onchange="app.importCSV(this.files[0])">
+          <span class="btn btn-secondary">📥 Importar CSV</span>
+        </label>
+        <span class="divider">o</span>
+        <div class="add-manual">
+          <input type="text" id="participante-input" placeholder="Agregar participante..." 
+            aria-label="Nombre del participante"
+            onkeydown="if(event.key==='Enter'){app.addParticipante(this.value);this.value=''}">
+          <button class="btn btn-primary" onclick="const inp=document.getElementById('participante-input');app.addParticipante(inp.value);inp.value=''" aria-label="Agregar participante">
+            ➕
+          </button>
+        </div>
+      </div>
+
+      <ul id="participantes-list" class="participantes-list" aria-label="Lista de participantes">
+        <li class="empty-message">No hay participantes. Importa un CSV.</li>
+      </ul>
+
+      <div class="participantes-count">
+        <span id="participantes-count">0</span> participantes
+      </div>
+    </section>
+
+    <!-- Ruleta Section -->
+    <section id="ruleta-section" class="section section-ruleta" aria-labelledby="ruleta-title">
+      <h2 id="ruleta-title" class="section-title">
+        <span class="icon">🎡</span> Ruleta
+      </h2>
+
+      <div class="ruleta-display" id="ruleta-display" role="img" aria-label="Ruleta de selección">
+        <div class="ruleta-wheel">
+          <div class="ruleta-pointer">▶</div>
+        </div>
+        <div class="ruleta-result" id="ruleta-nombre">—</div>
+      </div>
+
+      <div class="ruleta-historial" id="ruleta-historial" aria-live="polite">
+        Nadie ha sorteado aún
+      </div>
+
+      <div class="ruleta-controls">
+        <button class="btn btn-primary btn-large" id="btn-sortear" onclick="app.iniciarRonda()" aria-label="Iniciar ronda de sorteo">
+          🎲 Siguiente
+        </button>
+        <button class="btn btn-outline" id="btn-reset" onclick="app.resetRonda()" aria-label="Reiniciar ronda">
+          🔄 Reset
+        </button>
+      </div>
+    </section>
+
+    <!-- Timer Section -->
+    <section id="timer-section" class="section section-timer" aria-labelledby="timer-title">
+      <h2 id="timer-title" class="section-title">
+        <span class="icon">⏱️</span> Timer
+      </h2>
+
+      <div class="timer-display-container">
+        <div class="timer-display" id="timer-display" role="timer" aria-label="Tiempo restante" aria-live="polite">
+          2:00
+        </div>
+        <div class="timer-progress">
+          <div class="timer-progress-bar" id="timer-progress-bar"></div>
+        </div>
+      </div>
+
+      <div class="timer-controls">
+        <button class="btn btn-success" onclick="app.startTimer()" aria-label="Iniciar timer">
+          ▶ Iniciar
+        </button>
+        <button class="btn btn-warning" onclick="app.pauseTimer()" aria-label="Pausar timer">
+          ⏸ Pausar
+        </button>
+        <button class="btn btn-outline" onclick="app.resetTimer()" aria-label="Resetear timer">
+          ⏹ Reset
+        </button>
+      </div>
+
+      <div class="timer-config">
+        <label for="timer-duration">Duración:</label>
+        <select id="timer-duration" aria-label="Seleccionar duración del turno">
+          <option value="60">1 min</option>
+          <option value="120" selected>2 min</option>
+          <option value="180">3 min</option>
+          <option value="300">5 min</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Tablero Section -->
+    <section id="tablero-section" class="section section-tablero" aria-labelledby="tablero-title">
+      <h2 id="tablero-title" class="section-title">
+        <span class="icon">📋</span> Tablero de Tareas
+      </h2>
+
+      <div id="tablero-grid" class="tablero-grid" role="region" aria-label="Tareas por desarrollador">
+        <p class="empty-message">El tablero está vacío.</p>
+      </div>
+
+      <div class="tablero-actions">
+        <button id="btn-export-tablero" class="btn btn-secondary" aria-label="Exportar tablero a CSV">
+          📤 Exportar
+        </button>
+        <label class="csv-import-label">
+          <input type="file" id="tablero-csv-input" accept=".csv">
+          <span class="btn btn-secondary">📥 Importar</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="app-footer" role="contentinfo">
+      <div class="footer-info">
+        <p>Ruleta Daily v1.0</p>
+        <p>Daily Standup Manager</p>
+      </div>
+      <div class="footer-actions">
+        <button class="btn btn-small" onclick="app.limpiarTodo()" aria-label="Limpiar todos los datos">
+          🗑️ Limpiar Datos
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Config Modal -->
+  <div id="config-modal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" onclick="app.toggleConfigModal()"></div>
+    <div class="modal-content" role="dialog" aria-labelledby="config-modal-title">
+      <div class="modal-header">
+        <h2 id="config-modal-title">Configuración</h2>
+        <button class="btn-close" onclick="app.toggleConfigModal()" aria-label="Cerrar configuración">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="config-group">
+          <label for="config-duration">Duración del turno (segundos):</label>
+          <select id="config-duration" aria-label="Duración del turno">
+            <option value="60">1 min</option>
+            <option value="120">2 min</option>
+            <option value="180">3 min</option>
+            <option value="300">5 min</option>
+          </select>
+        </div>
+        <div class="config-group">
+          <label>
+            <input type="checkbox" id="config-auto-advance">
+            Avanzar automáticamente al siguiente participante
+          </label>
+        </div>
+        <div class="config-group">
+          <label for="config-extra-time">Tiempo extra (segundos):</label>
+          <input type="number" id="config-extra-time" min="0" max="300" value="30">
+        </div>
+        <div class="config-group">
+          <label for="notif-duration">Duración notificación timeout (segundos):</label>
+          <input type="number" id="notif-duration" min="1" max="30" value="5" aria-label="Duración de la notificación de timeout">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="app.toggleConfigModal()">Cancelar</button>
+        <button class="btn btn-primary" onclick="app.saveConfig()">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Confetti Container -->
+  <div id="confetti-container" class="confetti-container"></div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+  <script src="js/constants.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/csv-import.js"></script>
+  <script src="js/ruleta.js"></script>
+  <script src="js/timer.js"></script>
+  <script src="js/tablero.js"></script>
+  <script src="js/tablero-csv-export.js"></script>
+  <script src="js/tablero-csv-import.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

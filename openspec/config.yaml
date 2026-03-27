@@ -1,0 +1,33 @@
+# openspec/config.yaml - SDD Configuration for Ruleta Daily Web
+
+schema: spec-driven
+
+context: |
+  Tech stack: Vanilla HTML/CSS/JS (ES6+), LocalStorage persistence
+  Architecture: Module-based with App coordinator/event bus pattern
+  Modules: StorageManager, CSVImporter, RondaManager, TimerManager, TableroManager
+  Testing: No test framework (manual QA)
+  Style: Responsive CSS with CSS variables, ARIA accessibility labels
+
+rules:
+  proposal:
+    - Include rollback plan for risky changes
+    - Identify affected modules/packages
+  specs:
+    - Use Given/When/Then format for scenarios
+    - Use RFC 2119 keywords (MUST, SHALL, SHOULD, MAY)
+  design:
+    - Include sequence diagrams for complex flows
+    - Document architecture decisions with rationale
+  tasks:
+    - Group tasks by phase (infrastructure, implementation, testing)
+    - Use hierarchical numbering (1.1, 1.2, etc.)
+    - Keep tasks small enough to complete in one session
+  apply:
+    - Follow existing code patterns and conventions
+    - Vanilla JS patterns: class-based modules, event bus via CustomEvent
+  verify:
+    - Manual testing required (no automated tests)
+    - Compare implementation against every spec scenario
+  archive:
+    - Sync delta specs to main spec before archiving
