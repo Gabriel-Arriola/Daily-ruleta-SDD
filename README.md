@@ -54,9 +54,9 @@
 El CSV debe contener **una columna con los nombres** de los participantes. Puede usar punto y coma (`;`) o coma (`,`) como delimitador.
 
 ```csv
-Hualiang;
-Alex:;
-Yacson;
+Pedro;
+Lucas;
+Andres;
 Jorge;
 ```
 
@@ -64,8 +64,8 @@ Jorge;
 
 ```csv
 nombre
-Hualiang
-Alex
+Pedro
+Lucas
 Jorge
 ```
 
@@ -75,8 +75,8 @@ El CSV exportado usa el siguiente formato:
 
 ```csv
 nombre,texto,completada
-"Hualiang","Implementar login",""
-"Alex:","Review PR #42","x"
+"Pedro","Implementar login",""
+"Jorge:","Review PR #42","x"
 ```
 
 - `nombre`: Nombre del participante
